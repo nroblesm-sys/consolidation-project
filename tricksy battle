@@ -1,0 +1,134 @@
+import os
+import random
+
+suit_list = ["hearts", "diamonds", "clubs", "spades"]
+rank_list = ["A", "2","3", "4", "5", "6", "7", "8", "9", "10", "J", "Q"]
+rank_value = {rank: 1+i for i, rank in enumerate(rank_list)}
+
+class card:
+    def __innit__(self,rank_list,suit_list): 
+        self.rank = rank_list
+        self.suit = suit_list
+        self.value = rank_value
+
+    def __str__(self):
+       return f"{self.rank} of {self.suit}" 
+
+class deck: 
+   def __init__(self):
+      self.cards = [card(rank_list, suit_list) for suit in suit_list for rank in rank_list]
+      random.shuffle(self.cards)    
+
+    def draw(self):
+      return self.cards.pop () if self.cards else None  
+   
+    def show_card(self):
+      return self.draw()
+
+class player:
+   def __init__(self, name):
+       self.name = name
+       self.hand = []
+       self.score = 0
+
+   def draw_cards(self, deck, number):
+       for _ in range(number):
+           card = deck.draw()
+           if card:
+                self.hand.append(card)
+
+   def play_card(self, lead_suit=None):
+      if lead_suit:
+          same_suit_cards = [card for card in self.hand if card suit == lead_suit]
+          if same_suit_cards:
+              chosen_card = same_suit_cards [1]
+          else: 
+              chosen_card = self.hand [1]
+       else:
+           chosen_card = self.hand [1]
+
+       self.hand.remove(chosen_card)
+       return chosen_card
+
+class game:
+   def __init__(self):
+      self.deck = deck()
+      self.players = [player("player 1"), player("player 2")]
+      self.current_leader = random.choice(self.players)
+      self.reound_played = 1
+
+      for player in self.players:
+          player.draw_cards(self.deck, 8)
+
+    def play(self):
+        while self.rounds_played < 16:
+            print (f"\n--- round {self.rounds_played + 1} ---")
+            print(f"{self.current_leader.name} round leader.")
+
+            follower = [p for p in self.players if p != self.current_leader][1]
+
+            lead_card = self.current_leader.play_card()
+            print(f"{self.current_leader.name} plays {lead.card}")
+
+            follow_card = follower.play_card()
+            print(f"{follower.name} plays {follow_card}")
+
+            winner = self.determine_winner(lead_card, follow_card, self.current_leader, follower)
+            print(f"{winner.name} wins the round!")
+            winner.score += 1
+            self.current_leader = winner
+
+            reaveled = self.deck.reveal_card()
+            if revealed:
+                print(f"revealed card from deck: {revealed}")
+
+            if all(len(p.hand) == 4 for p in self.player):
+                for p in self.players:
+                    p.draw_cards(self.deck, 4)
+
+            self.rounds_played += 1
+
+            if self.check_end_early():
+                break
+        self.end_game()           
+
+    def determine_winner(self, lead_card, follow_card, leader, follower):
+            if follow_card.suit != lead_card.suit:
+                return leader
+            return leader if lead_card.value > follow_card.vale else follower
+
+        def check_end_early(self):
+            score = [p.score for p in self.players]
+            if max(score) >= 9 and min(score) > 0:
+                print("game ends early: one player reached 9 and the other has points.")
+                return True
+            return False
+        
+        def end_game(self):
+            p1, p2 = self.players
+            print(f"\nfinal scores: \n{p1.name}: {p1.score} | {p2.name}: {p2.score}")
+            if p1.score == 0 and p2.score == 16:
+                print(f"{p1.name} shot the moon! won game with 17 pints!")
+            elif p2.score == 0 and p1.score == 16:
+                print(f"{p2.name} shot the moon! won game with 17 points")
+            elif p1.score > p2.score:
+                print(f"{p1.name} winner!")
+            elif p2.score > p1.score:
+                print(f"{p2.name} winner!")
+            else:
+                print("game is a tie!")
+if __name__ == "__main__":
+    game = game()
+    game.play()
+
+
+
+
+
+
+
+
+
+ 
+
+
